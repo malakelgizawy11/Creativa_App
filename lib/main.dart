@@ -301,10 +301,14 @@ class HomeState extends State<Home> {
           ListTile(
             leading: Icon(Icons.error, color: Colors.indigo),
             title: Text("About"),
+            onTap: () {Navigator.push(context, MaterialPageRoute(builder: (context)=> About()));},
+
           ),
           ListTile(
             leading: Icon(Icons.settings, color: Colors.indigo),
             title: Text("Settings"),
+            onTap: () {Navigator.push(context, MaterialPageRoute(builder: (context)=> Settings()));},
+
           ),
           Divider(thickness: 2),
           ListTile(
@@ -627,7 +631,7 @@ class Profile extends StatelessWidget{
 
              ,SizedBox(height: 20,)
 
-              ,Container(height: 180,decoration: BoxDecoration(
+              ,Container(height: 140,decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.all(Radius.circular(15))
             ,border: Border(right: BorderSide(color: Colors.black12,width: 1),left: BorderSide(color: Colors.black12,width: 1),top: BorderSide.none,bottom: BorderSide(color: Colors.black12,width: 3)))
@@ -643,7 +647,7 @@ class Profile extends StatelessWidget{
             Row(
               children: [
                 Icon(Icons.person, color: Colors.indigo),
-             SizedBox(width: 3),
+             SizedBox(width: 5),
              Text(
                   "Name:",
                   style: TextStyle(
@@ -661,9 +665,9 @@ class Profile extends StatelessWidget{
                ,Row(
                  children: [
                    Icon(Icons.badge_outlined, color: Colors.indigo),
-               SizedBox(width: 3),
+               SizedBox(width: 5),
                Text(
-                 "Name:",
+                 "Student IDm:",
                  style: TextStyle(
                    color: Colors.black,
                    fontWeight: FontWeight.bold,
@@ -679,7 +683,7 @@ class Profile extends StatelessWidget{
                 children: [
                   Icon(Icons.school_rounded, color: Colors.indigo),
 
-            SizedBox(width: 3),
+            SizedBox(width: 5),
             Text(
               "Organization:",
               style: TextStyle(
@@ -696,6 +700,193 @@ class Profile extends StatelessWidget{
 
           ,])]
       ),) )]));
+  }
+}
+
+
+class About extends StatelessWidget{
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(icon: Icon(Icons.arrow_back, color: Colors.white,)
+          ,onPressed: (){
+          Navigator.pop(context);
+          },),
+        backgroundColor: Colors.indigo,
+        title: Row(
+
+            children: [
+              SizedBox(width: 80,),
+              Text(
+                "About",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
+            ]),),
+           body: Padding(
+             padding: const EdgeInsets.all(20),
+             child: Center(
+               child: Column(
+                 children: [
+
+                   Container(
+                     width: 100,
+                     height: 100,
+                     decoration: BoxDecoration(
+                       color: Colors.indigo,
+                       shape: BoxShape.circle,
+                     ),
+                     child: Center(
+                       child: Icon(
+                         Icons.school_rounded,
+                         color: Colors.white,
+                         size:70,
+                       ),
+                     ),
+                   ),
+
+                   SizedBox(height: 10,),
+                   Text(
+                     "Creativa App",
+                     textAlign: TextAlign.center,
+                     style: TextStyle(
+                       color: Colors.black,
+                       fontWeight: FontWeight.bold,
+                       fontSize: 18,
+                     ),
+                   ),
+
+
+                   SizedBox(height: 5,),
+                   Center(child: Text("Learn Flutter step by step",style: TextStyle(color: Colors.black26),))
+
+                   ,SizedBox(height: 10,),
+                   Center(child: Text("Creativa App is a place where beginners learn\nthe"
+                       " fundamentals of mobile app development using\nFlutter and Dart. "
+                       "Our courses are designed to be\nsimple, practical, and easy to "
+                       "follow, helping students\nbuild real projects from day one while"
+                       " learning core\nconcepts such as widgets, navigation, state"
+                       " management,and clean project structure",textAlign: TextAlign.center,style: TextStyle(color: Colors.black),))
+                   
+                 ],
+               ),
+             ),
+           ),
+
+      
+    );
+  }
+}
+
+
+class Settings extends StatefulWidget{
+  @override
+  State<Settings> createState()=> SettingsState();
+}
+class SettingsState extends State<Settings>{
+
+  bool DMisSwitched =false ;
+  bool Notify =true ;
+
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+
+      appBar: AppBar(
+        leading: IconButton(icon: Icon(Icons.arrow_back, color: Colors.white,)
+          ,onPressed: (){
+            Navigator.pop(context);
+          },),
+        backgroundColor: Colors.indigo,
+        title: Row(
+
+            children: [
+              SizedBox(width: 60,),
+              Text(
+                "Settings",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
+            ]),),
+
+      body:
+        Column(
+          children: [
+            Container(padding: EdgeInsets.all(15),
+            child: Row(
+              children: [
+
+                Icon(Icons.dark_mode_rounded, color: Colors.indigo, size: 40),
+            SizedBox(width: 15),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("Dark Mode",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 20,
+                  ),
+                ),SizedBox(height: 3),
+                Text("Enable dark theme "),
+              ],
+            ),
+
+                SizedBox(width: 90),
+                Switch(value: DMisSwitched, onChanged: (value) {
+                  setState((){
+                    DMisSwitched =value;
+                  });
+                })
+
+              ],
+            ),),
+            Divider(color: Colors.black,height: 20,thickness: 0.2,),
+
+            //2
+
+            Container(padding: EdgeInsets.all(15),
+              child: Row(
+                children: [
+
+                  Icon(Icons.notifications, color: Colors.indigo, size: 40),
+                  SizedBox(width: 15),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("Notifications",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 20,
+                        ),
+                      ),SizedBox(height: 3),
+                      Text("Recieve updates from the \ntraining center "),
+                    ],
+                  ),
+
+                  SizedBox(width: 53),
+                  Switch(value: Notify, onChanged: (value) {
+                    setState((){
+                      Notify =value;
+                    });
+                  })
+
+                ],
+              ),),
+          ],
+        )
+
+    );
   }
 }
 
